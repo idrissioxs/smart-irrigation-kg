@@ -1,0 +1,35 @@
+# Render Blueprint: one web service (site + API in one container) and a PostgreSQL database.
+# Render → New → Blueprint → pick this repository → Apply.
+# Plans start on "free"; change them in the Render dashboard (or here) when you need a site
+# that never sleeps and a database that does not expire.
+
+databases:
+  - name: sikg-db
+    plan: free
+    databaseName: sikg
+    user: sikg
+
+services:
+  - type: web
+    name: smart-irrigation-kg
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sikg-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SEED_DEMO
+        value: "true"
+      - key: SIMULATOR_ENABLED
+        value: "true"
+      # Optional, add later in Render → Environment: ANTHROPIC_API_KEY for LLM answers in the AI assistant.
+      # Without it the built-in rule-based assistant is used.

@@ -1,0 +1,16 @@
+.git
+.env
+.env.*
+!.env.example
+**/node_modules
+**/.next
+**/*.tsbuildinfo
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.venv
+backend/*.db
+backend/*.db-journal
+backend/.dev_jwt_secret
+backend/tests
+docs

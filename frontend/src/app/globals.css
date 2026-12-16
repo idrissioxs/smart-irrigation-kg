@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #f0f9f3;
+  --color-brand-100: #dcf1e3;
+  --color-brand-200: #bbe3c9;
+  --color-brand-300: #8dcea6;
+  --color-brand-400: #5bb27e;
+  --color-brand-500: #379660;
+  --color-brand-600: #26794b;
+  --color-brand-700: #1f613e;
+  --color-brand-800: #1b4d33;
+  --color-brand-900: #163f2b;
+  --color-brand-950: #0b2318;
+  --color-lime-accent: #b7e36b;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body {
+  background: #f7f8f6;
+  color: #1c2420;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Leaflet must stay below our modals/drawers */
+.leaflet-container {
+  font-family: inherit;
+  z-index: 0;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(55, 150, 96, 0.45); }
+  70% { box-shadow: 0 0 0 8px rgba(55, 150, 96, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(55, 150, 96, 0); }
+}
+.live-dot {
+  animation: pulse-ring 2s infinite;
+}
+
+/* Grid items default to min-width:auto and can stretch past narrow screens (charts, tables, chip rows).
+   Letting them shrink keeps overflow inside their own scroll containers. */
+main .grid > * {
+  min-width: 0;
+}
