@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="410 330 832 468" font-family="Segoe UI, Arial, sans-serif">
+  <!-- ВАРИАНТ B, конец: «Поля и рекомендации» целиком; плитки (y ≤ 265) вне кадра. Метки «симуляция» у каждой строки в кадре. -->
+  <image href="../../01-product/screenshots/03-dashboard-overview.png" x="0" y="0" width="1920" height="1080"/>
+  <rect x="421" y="424" width="805" height="374" fill="none" stroke="#F59E0B" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <rect x="410" y="777" width="832" height="21" fill="#000" opacity="0.7"/>
+  <text x="415" y="792" font-size="12" fill="#fff">S03B2 · 16.0–20.0 · вариант B · кроп 410,330,832,468 · + постоянный бейдж «Демо: датчики симулированы, погода синтетическая»</text>
+</svg>

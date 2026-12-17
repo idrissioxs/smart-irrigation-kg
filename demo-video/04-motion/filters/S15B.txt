@@ -1,0 +1,11 @@
+[0:v]setpts=PTS-STARTPTS,fps=30,tpad=stop_mode=clone:stop_duration=1.5,trim=duration=1.5,setpts=PTS-STARTPTS,scale=832:1800:flags=lanczos,format=gbrp,setsar=1[scr];
+movie=04-motion/overlays/phone_bg.png,loop=loop=47:size=1:start=0,setpts=N/30/TB,format=rgba,format=gbrp,fps=30[pbg];
+[pbg][scr]overlay=x=1504:y=180:format=gbrp[pc];
+movie=04-motion/overlays/phone_bezel.png,loop=loop=47:size=1:start=0,setpts=N/30/TB,format=rgba[pbz];
+[pc][pbz]overlay=x=0:y=0:format=gbrp[s0];
+[s0]libplacebo=w=1920:h=1080:crop_x='960':crop_y='120':crop_w='1920':crop_h='1080':upscaler=ewa_lanczossharp:downscaler=ewa_lanczos:format=gbrp,setsar=1[s1];
+movie=04-motion/overlays/badge.png,loop=loop=47:size=1:start=0,setpts=N/30/TB,format=rgba[bdg];
+[s1][bdg]overlay=x=1405:y=2:format=gbrp[s2];
+movie=04-motion/overlays/cap_S15B_c1.png,loop=loop=47:size=1:start=0,setpts=N/30/TB,format=rgba,fade=t=in:st=0.2:d=0.25:alpha=1[cp0];
+[s2][cp0]overlay=x=30:y='765+14*pow(1-clip((t-0.2)/0.35,0,1),2)':format=gbrp:enable='between(t,0.2,1.5)'[s3];
+[s3]fps=30,trim=duration=1.5,setpts=PTS-STARTPTS,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709[v]

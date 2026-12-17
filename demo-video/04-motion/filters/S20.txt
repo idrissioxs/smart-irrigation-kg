@@ -1,0 +1,8 @@
+[0:v]setpts=PTS-STARTPTS,fps=30,tpad=stop_mode=clone:stop_duration=4.8,trim=duration=4.8,setpts=PTS-STARTPTS,scale=1920:1080:flags=lanczos,format=gbrp,setsar=1[s0];
+movie=04-motion/overlays/end_title.png,loop=loop=146:size=1:start=0,setpts=N/30/TB,format=rgba[ly0];
+[s0][ly0]overlay=x=0:y=0:format=gbrp[s1];
+movie=04-motion/overlays/end_slogan.png,loop=loop=146:size=1:start=0,setpts=N/30/TB,format=rgba[ly1];
+[s1][ly1]overlay=x=0:y=0:format=gbrp[s2];
+movie=04-motion/overlays/end_chip.png,loop=loop=146:size=1:start=0,setpts=N/30/TB,format=rgba,fade=t=in:st=0.6:d=0.5:alpha=1[ly2];
+[s2][ly2]overlay=x=0:y='18*pow(1-clip((t-0.6)/0.6,0,1),2)':format=gbrp:enable='gte(t,0.6)'[s3];
+[s3]fps=30,trim=duration=4.8,setpts=PTS-STARTPTS,fade=t=out:st=4.1:d=0.7,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709[v]

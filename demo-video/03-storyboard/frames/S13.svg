@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="256 0 1664 936" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Кроп 10c-water-loss-acknowledged.png: после клика «Принять в работу». Пунктир — где была кнопка (см. 10b). -->
+  <image href="../../01-product/screenshots/10c-water-loss-acknowledged.png" x="0" y="0" width="1920" height="1080"/>
+  <rect x="1582" y="443" width="153" height="31" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>
+  <circle cx="1658" cy="458" r="14" fill="none" stroke="#F59E0B" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <rect x="781" y="444" width="104" height="22" fill="none" stroke="#F59E0B" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <rect x="781" y="470" width="250" height="22" fill="#F59E0B"/>
+  <text x="787" y="487" font-size="16" fill="#111">Принято в работу (t 54.2)</text>
+  <rect x="256" y="898" width="1664" height="38" fill="#000" opacity="0.7"/>
+  <text x="268" y="924" font-size="21" fill="#fff">S13 · 53.0–56.0 · 10c-water-loss-acknowledged.png · кроп 256,0,1664,936 · клик «Принять в работу» (1658,458) t 53.6</text>
+</svg>

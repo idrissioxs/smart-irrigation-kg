@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Сцена 10, кадр 2: 17c-mobile-field-sokuluk-card.png целиком в экране телефона, БЕЗ прокрутки страницы. Карточка «Полить сейчас» (демо-погода, Срочно) видна внизу экрана. Строка «(−23 %)» ниже сгиба — не прокручивать. Объём на карточке не выделять (правило 4). -->
+  <rect x="0" y="0" width="1920" height="1080" fill="#0F1A14"/>
+  <rect x="738" y="76" width="444" height="928" rx="44" fill="#111" stroke="#3A3A3A" stroke-width="6"/>
+  <image href="../../01-product/screenshots/17c-mobile-field-sokuluk-card.png" x="752" y="90" width="416" height="900"/>
+  <rect x="770" y="721" width="380" height="47" fill="none" stroke="#F59E0B" stroke-width="3"/>
+  <rect x="1200" y="728" width="330" height="30" fill="#F59E0B"/>
+  <text x="1210" y="749" font-size="18" fill="#111">«Полить сейчас» (t 62.8)</text>
+  <rect x="0" y="1040" width="1920" height="40" fill="#000" opacity="0.7"/>
+  <text x="14" y="1067" font-size="22" fill="#fff">S16 · 62.5–64.5 · 17c-mobile-field-sokuluk-card.png · отъезд 480,60,960,540 → весь кадр за 0,8 с · без прокрутки</text>
+</svg>

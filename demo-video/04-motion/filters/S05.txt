@@ -1,0 +1,14 @@
+[0:v]trim=start=0.15:end=1.65,setpts=PTS-STARTPTS[cut];
+[cut]setpts=PTS-STARTPTS,fps=30,tpad=stop_mode=clone:stop_duration=1.5,trim=duration=1.5,setpts=PTS-STARTPTS,scale=3840:2160:flags=lanczos,format=gbrp,setsar=1[s0];
+movie=04-motion/overlays/hl_S05_1.png,loop=loop=47:size=1:start=0,setpts=N/30/TB,format=rgba,fade=t=in:st=0.1:d=0.25:alpha=1,fade=t=out:st=1.3:d=0.2:alpha=1[hl0];
+[s0][hl0]overlay=x=1376:y=1432:format=gbrp:enable='between(t,0.1,1.5)'[s1];
+[s1]libplacebo=w=1920:h=1080:crop_x='840':crop_y='1432':crop_w='1280':crop_h='720':upscaler=ewa_lanczossharp:downscaler=ewa_lanczos:format=gbrp,setsar=1[s2];
+movie=04-motion/overlays/click.mov,setpts=PTS-STARTPTS+0.65/TB,format=rgba[ck0];
+[s2][ck0]overlay=x=942:y=9:format=gbrp:eof_action=pass[s3];
+movie=04-motion/overlays/badge.png,loop=loop=47:size=1:start=0,setpts=N/30/TB,format=rgba[bdg];
+[s3][bdg]overlay=x=1405:y=2:format=gbrp[s4];
+movie=04-motion/overlays/banner_plate.png,loop=loop=47:size=1:start=0,setpts=N/30/TB,format=rgba,fade=t=in:st=0:d=0.3:alpha=1[plt];
+[s4][plt]overlay=x=30:y=178:format=gbrp:enable='gte(t,0)'[s5];
+movie=04-motion/overlays/cap_S05_c1.png,loop=loop=47:size=1:start=0,setpts=N/30/TB,format=rgba,fade=t=in:st=0.1:d=0.25:alpha=1[cp0];
+[s5][cp0]overlay=x=1554:y='80+14*pow(1-clip((t-0.1)/0.35,0,1),2)':format=gbrp:enable='between(t,0.1,1.5)'[s6];
+[s6]fps=30,trim=duration=1.5,setpts=PTS-STARTPTS,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709[v]

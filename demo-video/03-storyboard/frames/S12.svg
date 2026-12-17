@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="256 0 1664 936" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Кроп 10b-water-loss-alert-open.png. Выделены верхняя карточка (Сокулук), уверенность, плашка «Важно». -->
+  <image href="../../01-product/screenshots/10b-water-loss-alert-open.png" x="0" y="0" width="1920" height="1080"/>
+  <rect x="421" y="422" width="1335" height="208" fill="none" stroke="#F59E0B" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <rect x="1050" y="398" width="490" height="24" fill="#F59E0B"/>
+  <text x="1057" y="416" font-size="18" fill="#111">Возможные потери — не доказанная утечка (t 48.2)</text>
+  <rect x="441" y="578" width="170" height="32" fill="none" stroke="#F59E0B" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <rect x="620" y="612" width="260" height="22" fill="#F59E0B"/>
+  <text x="626" y="629" font-size="16" fill="#111">Уверенность: средняя (t 50.0)</text>
+  <rect x="420" y="177" width="1336" height="46" fill="none" stroke="#F59E0B" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <rect x="420" y="226" width="140" height="22" fill="#F59E0B"/>
+  <text x="426" y="243" font-size="16" fill="#111">t 51.9</text>
+  <rect x="256" y="898" width="1664" height="38" fill="#000" opacity="0.7"/>
+  <text x="268" y="924" font-size="21" fill="#fff">S12 · 48.0–53.0 · 10b-water-loss-alert-open.png · конечный кроп 256,0,1664,936 · проценты/уверенность — с кадра записи</text>
+</svg>

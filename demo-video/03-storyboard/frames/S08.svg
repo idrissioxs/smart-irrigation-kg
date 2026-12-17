@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="410 0 889 500" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Кроп 07-field-suzak-postpone-rain.png. Низ кропа y=500 — выше блока «Оценка на 7 дней…» (y 507), он в кадр не попадает. Метка «демо-погода» и баннер «Демо-режим» в кадре. -->
+  <image href="../../01-product/screenshots/07-field-suzak-postpone-rain.png" x="0" y="0" width="1920" height="1080"/>
+  <rect x="421" y="313" width="785" height="44" fill="none" stroke="#F59E0B" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <rect x="660" y="290" width="300" height="21" fill="#F59E0B"/>
+  <text x="666" y="306" font-size="15" fill="#111">Отложить: ожидается дождь (t 35.1)</text>
+  <rect x="441" y="378" width="745" height="46" fill="none" stroke="#F59E0B" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <rect x="410" y="476" width="889" height="24" fill="#000" opacity="0.7"/>
+  <text x="418" y="493" font-size="13" fill="#fff">S08 · 34.8–39.0 · 07-field-suzak-postpone-rain.png · конечный кроп 410,0,889,500 (источник 2×)</text>
+</svg>

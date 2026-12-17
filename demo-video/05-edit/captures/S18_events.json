@@ -1,0 +1,41 @@
+{
+  "id": "S18",
+  "duration_s": 7.1,
+  "coord_space": "CSS px of the 1920x1080 viewport (multiply by 2 for capture pixels)",
+  "events": [
+    {
+      "t": 0.3,
+      "type": "scroll",
+      "label": "плавная прокрутка до конца",
+      "from_y": 0,
+      "to_y": 237,
+      "dur": 0.8
+    },
+    {
+      "t": 1.1,
+      "type": "ref",
+      "label": "S18_ref.png (после прокрутки); bbox = блок <pre> с POST /api/iot/readings",
+      "x": 1398,
+      "y": 921,
+      "bbox": [
+        1061,
+        856,
+        674,
+        131
+      ]
+    },
+    {
+      "t": 1.1,
+      "type": "ref",
+      "label": "заголовок «Подключение реального датчика»",
+      "x": 1209,
+      "y": 766,
+      "bbox": [
+        1089,
+        754,
+        239,
+        23
+      ]
+    }
+  ]
+}

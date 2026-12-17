@@ -1,0 +1,16 @@
+[0:v]trim=start=0.2:end=4.2,setpts=PTS-STARTPTS[cut];
+[cut]setpts=PTS-STARTPTS,fps=30,tpad=stop_mode=clone:stop_duration=4,trim=duration=4,setpts=PTS-STARTPTS,scale=3840:2160:flags=lanczos,format=gbrp,setsar=1[s0];
+movie=04-motion/overlays/hl_S06_1.png,loop=loop=122:size=1:start=0,setpts=N/30/TB,format=rgba,fade=t=in:st=0.8:d=0.25:alpha=1,fade=t=out:st=2.1:d=0.2:alpha=1[hl0];
+[s0][hl0]overlay=x=2159:y=923:format=gbrp:enable='between(t,0.8,2.3)'[s1];
+movie=04-motion/overlays/hl_S06_2.png,loop=loop=122:size=1:start=0,setpts=N/30/TB,format=rgba,fade=t=in:st=2.1:d=0.25:alpha=1,fade=t=out:st=3.8:d=0.2:alpha=1[hl1];
+[s1][hl1]overlay=x=841:y=1239:format=gbrp:enable='between(t,2.1,4)'[s2];
+[s2]libplacebo=w=1920:h=1080:crop_x='st(0,clip((t-0)/4,0,1));st(1,(1-pow(1-ld(0),3)));2*(400+(20)*(((1067*exp(ld(1)*-0.034322))-1067)/(-36)))':crop_y='st(0,clip((t-0)/4,0,1));st(1,(1-pow(1-ld(0),3)));2*(488+(2)*(((1067*exp(ld(1)*-0.034322))-1067)/(-36)))':crop_w='st(0,clip((t-0)/4,0,1));st(1,(1-pow(1-ld(0),3)));2*(1067*exp(ld(1)*-0.034322))':crop_h='st(0,clip((t-0)/4,0,1));st(1,(1-pow(1-ld(0),3)));2*(1067*exp(ld(1)*-0.034322))*9/16':upscaler=ewa_lanczossharp:downscaler=ewa_lanczos:format=gbrp,setsar=1[s3];
+movie=04-motion/overlays/badge.png,loop=loop=122:size=1:start=0,setpts=N/30/TB,format=rgba[bdg];
+[s3][bdg]overlay=x=1405:y=2:format=gbrp[s4];
+movie=04-motion/overlays/banner_plate_narrow.png,loop=loop=122:size=1:start=0,setpts=N/30/TB,format=rgba,fade=t=out:st=3.7:d=0.3:alpha=1[plt];
+[s4][plt]overlay=x=1408:y=272:format=gbrp:enable='gte(t,0)'[s5];
+movie=04-motion/overlays/cap_S06_c1.png,loop=loop=122:size=1:start=0,setpts=N/30/TB,format=rgba,fade=t=in:st=0.8:d=0.25:alpha=1,fade=t=out:st=1.9:d=0.2:alpha=1[cp0];
+[s5][cp0]overlay=x=1501:y='402+14*pow(1-clip((t-0.8)/0.35,0,1),2)':format=gbrp:enable='between(t,0.8,2.1)'[s6];
+movie=04-motion/overlays/cap_S06_c2.png,loop=loop=122:size=1:start=0,setpts=N/30/TB,format=rgba,fade=t=in:st=2.1:d=0.25:alpha=1,fade=t=out:st=3.8:d=0.2:alpha=1[cp1];
+[s6][cp1]overlay=x=1488:y='402+14*pow(1-clip((t-2.1)/0.35,0,1),2)':format=gbrp:enable='between(t,2.1,4)'[s7];
+[s7]fps=30,trim=duration=4,setpts=PTS-STARTPTS,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709[v]

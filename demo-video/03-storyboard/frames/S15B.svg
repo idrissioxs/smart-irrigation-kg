@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="480 60 960 540" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Сцена 10, кадр 1: ВЕРХ 17b-mobile-field-sokuluk.png в экране телефона (x752 y90 416×900; 1 px скриншота 780×1688 = 0.5333 px кадра).
+       Кроп кадра 480,60,960,540 (2×): баннер «Демо-режим…», «Сокулук — картофель», кнопки, верх плиток «симуляция». Строка «(−23 %)» на 17b ниже сгиба (CSS y>844) — вне экрана. -->
+  <rect x="0" y="0" width="1920" height="1080" fill="#0F1A14"/>
+  <rect x="738" y="76" width="444" height="928" rx="44" fill="#111" stroke="#3A3A3A" stroke-width="6"/>
+  <image href="../../01-product/screenshots/17b-mobile-field-sokuluk.png" x="752" y="90" width="416" height="900"/>
+  <rect x="752" y="150" width="416" height="53" fill="none" stroke="#7C3AED" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="1180" y="160" width="250" height="22" fill="#7C3AED"/>
+  <text x="1186" y="176" font-size="14" fill="#fff">баннер «Демо-режим…» — в кадре</text>
+  <rect x="480" y="572" width="960" height="28" fill="#000" opacity="0.7"/>
+  <text x="490" y="591" font-size="15" fill="#fff">S15B · 61.0–62.5 · 17b (верх) · кроп кадра 480,60,960,540 → в S16 отъезд на весь кадр</text>
+</svg>

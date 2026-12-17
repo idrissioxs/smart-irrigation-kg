@@ -1,0 +1,35 @@
+{
+  "id": "S09",
+  "duration_s": 8.167,
+  "coord_space": "CSS px of the 1920x1080 viewport (multiply by 2 for capture pixels)",
+  "events": [
+    {
+      "t": 2.5,
+      "type": "drag",
+      "label": "Задать влажность почвы 14.5 → 29",
+      "x": 1494,
+      "y": 447,
+      "bbox": [
+        1252,
+        439,
+        483,
+        16
+      ],
+      "from": 14.5,
+      "to": 29
+    },
+    {
+      "t": 3.867,
+      "type": "click",
+      "label": "Записать показание и пересчитать",
+      "x": 1364,
+      "y": 485,
+      "bbox": [
+        1252,
+        469,
+        223,
+        32
+      ]
+    }
+  ]
+}

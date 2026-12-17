@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="400 0 1387 780" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Кроп 09b-simulator-sokuluk-29-not-needed.png: итог S09. Блок «Оценка на 7 дней…» закрыт маской (redact, размытие) — в этом состоянии он на y 507–583. -->
+  <image href="../../01-product/screenshots/09b-simulator-sokuluk-29-not-needed.png" x="0" y="0" width="1920" height="1080"/>
+  <rect x="441" y="507" width="745" height="76" fill="#E5E7EB" opacity="0.97"/>
+  <text x="460" y="550" font-size="16" fill="#555">МАСКА (размытие σ≥16 по bbox блока «Оценка на 7 дней…»)</text>
+  <rect x="1252" y="405" width="482" height="55" fill="none" stroke="#F59E0B" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <rect x="1252" y="382" width="250" height="22" fill="#F59E0B"/>
+  <text x="1258" y="399" font-size="16" fill="#111">Симулятор датчиков (t 40.0)</text>
+  <circle cx="1363" cy="485" r="14" fill="none" stroke="#F59E0B" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <rect x="421" y="313" width="785" height="44" fill="none" stroke="#F59E0B" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <rect x="640" y="290" width="290" height="21" fill="#F59E0B"/>
+  <text x="646" y="306" font-size="15" fill="#111">29 % → Полив не нужен (t 42.7)</text>
+  <rect x="400" y="746" width="1387" height="34" fill="#000" opacity="0.7"/>
+  <text x="410" y="769" font-size="18" fill="#fff">S09 · 39.0–43.7 · 09b · кроп 400,0,1387,780 · ползунок 15,2→29 (x 1394→1582), клик (1363,485) · маска «Оценка на 7 дней»</text>
+</svg>
