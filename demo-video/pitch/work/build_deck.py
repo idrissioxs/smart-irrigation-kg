@@ -79,16 +79,38 @@ def picture(slide, path, x, y, w=None, h=None):
     return pic
 
 
+def duplicate(src):
+    """Copy a slide (shapes + image relationships) to the end of the deck."""
+    new = prs.slides.add_slide(src.slide_layout)
+    for ph in list(new.shapes):
+        ph._element.getparent().remove(ph._element)
+    rid_map = {}
+    for rid, rel in src.part.rels.items():
+        if rel.reltype.endswith("/image"):
+            rid_map[rid] = new.part.relate_to(rel._target, rel.reltype)
+    tree = new.shapes._spTree
+    for el in list(src.shapes._spTree)[2:]:  # skip nvGrpSpPr and grpSpPr
+        el = copy.deepcopy(el)
+        for blip in el.xpath(".//a:blip"):
+            old = blip.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed")
+            if old in rid_map:
+                blip.set("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed", rid_map[old])
+        tree.append(el)
+    return new
+
+
 s = list(prs.slides)
+flow = duplicate(s[3])          # new slide, moved after "Solution" at the end
+honest_bar = [copy.deepcopy(shape(s[3], i)._element) for i in (16, 17, 18)]
 # ---------- 2. Title ----------
 t = s[1]
 set_text(shape(t, 5), "HACK BISHKEK 2026 · ТРЕК LALAFO")
 set_text(shape(t, 6), "SMART IRRIGATION KG")
 set_text(shape(t, 7), "Подсказывает фермерам, когда и сколько поливать")
 move(shape(t, 7), w=11.9)
-set_text(shape(t, 8), "Команда: Идрис · Амантур · Али · Билал · Ханболот · Торогелди")
-notes(t, "Smart Irrigation KG подсказывает фермеру в Кыргызстане, когда и сколько поливать, "
-         "и замечает возможные потери воды. Нас шесть человек.")
+set_text(shape(t, 8), "Команда Lightning: Идрис · Амантур · Али · Билал · Ханболот · Торогелди")
+notes(t, "Мы команда Lightning. Smart Irrigation KG подсказывает фермеру в Кыргызстане, когда и сколько "
+         "поливать, и замечает возможные потери воды. Нас шесть человек.")
 
 # ---------- 3. Problem + evidence ----------
 p = s[2]
@@ -215,7 +237,7 @@ notes(res, "Около 30 секунд. Проверено: 30 автотест�
 
 # ---------- 8. Team (5 cards -> 6) ----------
 tm = s[7]
-set_text(shape(tm, 3), "КОМАНДА SMART IRRIGATION KG")
+set_text(shape(tm, 3), "КОМАНДА LIGHTNING")
 people = [
     ("ИДРИС", "Лидер (CEO), PM, Scrum Master · идея, задачи, Jira"),
     ("АМАНТУР", "Аналитик · проблема, пользователи, MoSCoW"),
@@ -256,8 +278,52 @@ notes(tm, "Каждый участник одной фразой называе�
           "Частые вопросы: «Это реальная экономия?» — нет, на поле ещё не проверяли; "
           "«Это доказанная утечка?» — нет, предупреждение с уровнем уверенности.")
 
+
+# ---------- NEW: advice follows the data (after Solution) ----------
+f = flow
+set_text(shape(f, 2), "КАК ЭТО РАБОТАЕТ · НА ДЕМО-ДАННЫХ")
+set_text(shape(f, 3), "СОВЕТ МЕНЯЕТСЯ ВМЕСТЕ С ДАННЫМИ")
+steps = [
+    (6, 7, "ВЛАЖНОСТЬ 15 %", "→ «Полить сейчас»: объём, начало, длительность",
+     "09c-simulator-sokuluk-15-water-now.png"),
+    (10, 11, "ВЛАЖНОСТЬ 29 %", "→ «Полив не нужен»: дефицита влаги нет",
+     "09b-simulator-sokuluk-29-not-needed.png"),
+    (14, 15, "ДОЖДЬ В ПРОГНОЗЕ", "→ «Отложить»: 9 мм осадков в ближайшие 2 суток",
+     "07-field-suzak-postpone-rain.png"),
+]
+for i, (tid, did, title, desc, shot) in enumerate(steps):
+    set_text(shape(f, tid), title)
+    d = shape(f, did)
+    set_text(d, desc)
+    move(d, h=0.5)
+    png = crop_png(SHOTS / shot, (418, 173, 900, 375), HERE / f"flow{i + 1}.png")
+    picture(f, png, shape(f, tid).left / 914400, 3.95, w=3.40)
+set_text(shape(f, 17), "ЧЕСТНО")
+set_text(shape(f, 18), "Датчики симулированы, погода — демо-прогноз. Расчёт настоящий: водный баланс поля.")
+set_text(shape(f, 20), FOOTER)
+notes(f, "Около 20 секунд. Это главный момент демо: двигаем влажность в симуляторе — совет меняется. "
+         "15 % — «Полить сейчас», 29 % — «Полив не нужен». На другом поле в прогнозе дождь — "
+         "система советует отложить. Датчики симулированы, но расчёт по FAO-56 настоящий.")
+
+# ---------- results: shorter cards + honesty bar ----------
+for sid in (4, 5, 9, 10, 14, 15):
+    move(shape(res, sid), h=2.95)
+nid = max(sh_.shape_id for sh_ in res.shapes) + 1
+for el in honest_bar:
+    el.xpath(".//p:cNvPr")[0].set("id", str(nid))  # unique shape ids
+    nid += 1
+    res.shapes._spTree.append(el)
+bar_bg, bar_label, bar_text = [res.shapes[len(res.shapes) - 3 + k] for k in range(3)]
+for sh_, y in ((bar_bg, 5.45), (bar_label, 5.65), (bar_text, 5.63)):
+    move(sh_, y=y)
+set_text(bar_label, "СТАТУС")
+set_text(bar_text, "Рабочий MVP: запущен локально и на Render. Тест с фермерами — первый шаг пилота.")
+
 # ---------- drop the instruction slide (1) ----------
 sld_ids = prs.slides._sldIdLst
+new_id = sld_ids[-1]
+sld_ids.remove(new_id)
+sld_ids.insert(4, new_id)   # after instruction, title, problem, solution
 first = sld_ids[0]
 prs.part.drop_rel(first.rId)
 sld_ids.remove(first)
