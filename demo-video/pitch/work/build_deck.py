@@ -1,4 +1,4 @@
-"""Fill the Hack Bishkek 2026 pitch template for Smart Irrigation KG (track Lalafo).
+"""Fill the Hack Bishkek 2026 pitch template for Smart Irrigation KG (track Urban Mobility & Environment).
 
 Run from demo-video/pitch/work:  python build_deck.py
 Input: template.pptx (copy of the organisers' template). Output: ../smart-irrigation-kg-pitch.pptx
@@ -104,7 +104,7 @@ flow = duplicate(s[3])          # new slide, moved after "Solution" at the end
 honest_bar = [copy.deepcopy(shape(s[3], i)._element) for i in (16, 17, 18)]
 # ---------- 2. Title ----------
 t = s[1]
-set_text(shape(t, 5), "HACK BISHKEK 2026 · ТРЕК LALAFO")
+set_text(shape(t, 5), "HACK BISHKEK 2026 · ТРЕК URBAN MOBILITY & ENVIRONMENT")
 set_text(shape(t, 6), "SMART IRRIGATION KG")
 set_text(shape(t, 7), "Говорит фермеру, когда и сколько поливать")
 move(shape(t, 7), w=11.9)
