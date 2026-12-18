@@ -21,7 +21,10 @@ PARTS = Path("05-edit/audio/parts")
 WAV = Path("05-edit/audio/voiceover.wav")
 VOICE = sys.argv[1] if len(sys.argv) > 1 else "ru-RU-DmitryNeural"  # e.g. ru-RU-SvetlanaNeural
 TOTAL = 80.0
-MAX_TEMPO = 1.35
+BASE_TEMPO = 1.10   # Dmitry reads slower than the script's 140 wpm
+MAX_TEMPO = 1.40
+GAP = 0.12          # pause between phrases, s
+FADE_AT = 79.3      # the end card starts fading to black here (04-motion S20)
 
 # Spoken forms for the TTS only; the burned-in subtitles keep the original spelling.
 SAY = {
@@ -77,26 +80,40 @@ def main():
     PARTS.mkdir(parents=True, exist_ok=True)
     groups = group_sentences(read_cues())
     inputs, chains = [], []
+    cursor = 0.0  # end of the previous phrase: phrases never overlap
     for i, (start, _end, text) in enumerate(groups):
         part = PARTS / f"{VOICE}-{i + 1:02d}.mp3"
         if not (part.exists() and part.stat().st_size > 0):  # reuse parts from an earlier run
             asyncio.run(synth(text, part))
-        window = (groups[i + 1][0] if i + 1 < len(groups) else TOTAL) - start - 0.1
+        window = (groups[i + 1][0] if i + 1 < len(groups) else FADE_AT - 0.4) - start - GAP
         length = duration(part)
-        tempo = min(MAX_TEMPO, max(1.0, length / window))
-        print(f"part {i + 1:02d} start={start:6.2f}s len={length:5.2f}s window={window:5.2f}s tempo={tempo:.2f}")
+        tempo = min(MAX_TEMPO, max(BASE_TEMPO, length / window))
+        at = max(start, cursor + GAP)
+        cursor = at + length / tempo
+        print(f"part {i + 1:02d} srt={start:6.2f}s at={at:6.2f}s drift={at - start:4.2f}s "
+              f"len={length:5.2f}s tempo={tempo:.2f} end={cursor:6.2f}s")
         inputs += ["-i", str(part)]
-        delay = int(start * 1000)
+        delay = int(at * 1000)
         chains.append(f"[{i}:a]aresample=48000,atempo={tempo:.3f},adelay={delay}|{delay}[a{i}]")
+    # If speech runs past the start of the final fade, hold the end card longer, then fade.
+    hold = max(0.0, cursor + 0.6 - FADE_AT)
+    total = TOTAL + hold
     mix = "".join(f"[a{i}]" for i in range(len(groups)))
-    fc = ";".join(chains) + f";{mix}amix=inputs={len(groups)}:normalize=0,apad,atrim=0:{TOTAL}," \
+    fc = ";".join(chains) + f";{mix}amix=inputs={len(groups)}:normalize=0,apad,atrim=0:{total:.3f}," \
         "loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[out]"
     subprocess.run(["ffmpeg", "-hide_banner", "-v", "error", "-y", *inputs, "-filter_complex", fc,
                     "-map", "[out]", "-ac", "2", "-ar", "48000", str(WAV)], check=True)
+    if hold > 0:
+        vf = (f"[0:v]trim=0:{FADE_AT},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={hold:.3f}[a];"
+              f"[0:v]trim={FADE_AT}:{TOTAL},setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0[v]")
+        video = ["-filter_complex", vf, "-map", "[v]", "-c:v", "libx264", "-preset", "medium", "-crf", "16",
+                 "-pix_fmt", "yuv420p", "-r", "30"]
+    else:
+        video = ["-map", "0:v", "-c:v", "copy"]
     subprocess.run(["ffmpeg", "-hide_banner", "-v", "error", "-y", "-i", str(VIDEO_IN), "-i", str(WAV),
-                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-                    "-t", str(TOTAL), "-movflags", "+faststart", str(VIDEO_OUT)], check=True)
-    print(f"groups={len(groups)} wav={WAV} video={VIDEO_OUT}")
+                    *video, "-map", "1:a", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+                    "-t", f"{total:.3f}", "-movflags", "+faststart", str(VIDEO_OUT)], check=True)
+    print(f"groups={len(groups)} speech_end={cursor:.2f}s hold={hold:.2f}s total={total:.2f}s video={VIDEO_OUT}")
 
 
 if __name__ == "__main__":
