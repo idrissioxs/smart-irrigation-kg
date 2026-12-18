@@ -1,0 +1,27 @@
+{
+  "started": "2026-12-17T18:10:24.935Z",
+  "notes": [],
+  "suzak_ok": true,
+  "sokuluk_title_S04": "Полить сейчас",
+  "slider_start": 14.5,
+  "S09_title": "Полив не нужен",
+  "S10_title": "Полить сейчас",
+  "S18_post_line": [
+    1073,
+    870,
+    133,
+    13
+  ],
+  "M01_masks": [
+    {
+      "kind": "savings_estimate",
+      "x": 34,
+      "y": 1066,
+      "w": 322,
+      "h": 178,
+      "in_view": false
+    }
+  ],
+  "M01_title": "Полить сейчас",
+  "finished": "2026-12-17T18:16:12.600Z"
+}

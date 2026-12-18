@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="400 478 1067 600" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Кроп 05b-field-sokuluk-why-steps.png (страница прокручена). Верх кропа y=478 — ниже строки «Температура (датчик) 18 °C» с меткой «датчик» (y 437–472), она в кадр не попадает (QA major 4). Блок «Оценка на 7 дней…» (y 0–67) тоже вне кадра. Баннер прокручен → плашка «Демо-режим…» обязательна. -->
+  <image href="../../01-product/screenshots/05b-field-sokuluk-why-steps.png" x="0" y="0" width="1920" height="1080"/>
+  <rect x="1100" y="482" width="80" height="105" fill="none" stroke="#F59E0B" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <rect x="1195" y="482" width="250" height="26" fill="#F59E0B"/>
+  <text x="1202" y="501" font-size="16" fill="#111">у каждого числа — источник (t 28.3)</text>
+  <rect x="441" y="640" width="745" height="436" fill="none" stroke="#F59E0B" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <rect x="1195" y="640" width="260" height="26" fill="#F59E0B"/>
+  <text x="1202" y="659" font-size="15" fill="#111">Kc · ET0 · TAW/RAW · КПД (t 29.6)</text>
+  <rect x="410" y="488" width="520" height="26" fill="#4C1D95" opacity="0.9"/>
+  <text x="416" y="506" font-size="14" fill="#fff">плашка: Демо-режим: датчики симулированы, погода — синтетическая летняя.</text>
+  <rect x="400" y="1050" width="1067" height="28" fill="#000" opacity="0.7"/>
+  <text x="410" y="1069" font-size="15" fill="#fff">S06 · 27.5–31.5 · 05b-field-sokuluk-why-steps.png · кроп 400,478,1067,600 (источник 2×)</text>
+</svg>

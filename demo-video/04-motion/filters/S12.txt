@@ -1,0 +1,16 @@
+[0:v]trim=start=0.1:end=5.1,setpts=PTS-STARTPTS[cut];
+[cut]setpts=PTS-STARTPTS,fps=30,tpad=stop_mode=clone:stop_duration=5,trim=duration=5,setpts=PTS-STARTPTS,scale=3840:2160:flags=lanczos,format=gbrp,setsar=1[s0];
+movie=04-motion/overlays/hl_S12_1.png,loop=loop=152:size=1:start=0,setpts=N/30/TB,format=rgba,fade=t=in:st=0.3:d=0.25:alpha=1,fade=t=out:st=1.8:d=0.2:alpha=1[hl0];
+[s0][hl0]overlay=x=776:y=778:format=gbrp:enable='between(t,0.3,2)'[s1];
+movie=04-motion/overlays/hl_S12_2.png,loop=loop=152:size=1:start=0,setpts=N/30/TB,format=rgba,fade=t=in:st=1.8:d=0.25:alpha=1,fade=t=out:st=4.8:d=0.2:alpha=1[hl1];
+[s1][hl1]overlay=x=816:y=1090:format=gbrp:enable='between(t,1.8,5)'[s2];
+movie=04-motion/overlays/hl_S12_3.png,loop=loop=152:size=1:start=0,setpts=N/30/TB,format=rgba,fade=t=in:st=3.3:d=0.25:alpha=1,fade=t=out:st=4.8:d=0.2:alpha=1[hl2];
+[s2][hl2]overlay=x=774:y=288:format=gbrp:enable='between(t,3.3,5)'[s3];
+[s3]libplacebo=w=1920:h=1080:crop_x='st(0,clip((t-0)/3,0,1));st(1,ld(0)*ld(0)*ld(0)*(ld(0)*(6*ld(0)-15)+10));2*(0+(256)*(((1920*exp(ld(1)*-0.143101))-1920)/(-256)))':crop_y='st(0,clip((t-0)/3,0,1));st(1,ld(0)*ld(0)*ld(0)*(ld(0)*(6*ld(0)-15)+10));2*(0+(0)*(((1920*exp(ld(1)*-0.143101))-1920)/(-256)))':crop_w='st(0,clip((t-0)/3,0,1));st(1,ld(0)*ld(0)*ld(0)*(ld(0)*(6*ld(0)-15)+10));2*(1920*exp(ld(1)*-0.143101))':crop_h='st(0,clip((t-0)/3,0,1));st(1,ld(0)*ld(0)*ld(0)*(ld(0)*(6*ld(0)-15)+10));2*(1920*exp(ld(1)*-0.143101))*9/16':upscaler=ewa_lanczossharp:downscaler=ewa_lanczos:format=gbrp,setsar=1[s4];
+movie=04-motion/overlays/badge.png,loop=loop=152:size=1:start=0,setpts=N/30/TB,format=rgba[bdg];
+[s4][bdg]overlay=x=1405:y=2:format=gbrp[s5];
+movie=04-motion/overlays/cap_S12_c1.png,loop=loop=152:size=1:start=0,setpts=N/30/TB,format=rgba,fade=t=in:st=0.3:d=0.25:alpha=1,fade=t=out:st=4.8:d=0.2:alpha=1[cp0];
+[s5][cp0]overlay=x=30:y='722+14*pow(1-clip((t-0.3)/0.35,0,1),2)':format=gbrp:enable='between(t,0.3,5)'[s6];
+movie=04-motion/overlays/cap_S12_c2.png,loop=loop=152:size=1:start=0,setpts=N/30/TB,format=rgba,fade=t=in:st=1.8:d=0.25:alpha=1,fade=t=out:st=4.8:d=0.2:alpha=1[cp1];
+[s6][cp1]overlay=x=1395:y='765+14*pow(1-clip((t-1.8)/0.35,0,1),2)':format=gbrp:enable='between(t,1.8,5)'[s7];
+[s7]fps=30,trim=duration=5,setpts=PTS-STARTPTS,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709[v]

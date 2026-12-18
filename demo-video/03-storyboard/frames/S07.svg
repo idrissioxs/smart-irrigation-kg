@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="400 0 1387 780" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Кроп 06-weather-suzak-forecast.png. Плашка «ДЕМО-РЕЖИМ…» и баннер в кадре. -->
+  <image href="../../01-product/screenshots/06-weather-suzak-forecast.png" x="0" y="0" width="1920" height="1080"/>
+  <rect x="420" y="177" width="1336" height="46" fill="none" stroke="#F59E0B" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <rect x="806" y="388" width="180" height="164" fill="none" stroke="#F59E0B" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <rect x="806" y="558" width="260" height="24" fill="#F59E0B"/>
+  <text x="812" y="576" font-size="17" fill="#111">Дождь 9 мм · демо-погода (t 32.5)</text>
+  <rect x="400" y="746" width="1387" height="34" fill="#000" opacity="0.7"/>
+  <text x="410" y="769" font-size="18" fill="#fff">S07 · 31.5–35.0 · 06-weather-suzak-forecast.png · кроп 400,0,1387,780 · день дождя зависит от даты записи</text>
+</svg>

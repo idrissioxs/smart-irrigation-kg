@@ -1,0 +1,20 @@
+{
+  "id": "S05",
+  "duration_s": 2.3,
+  "coord_space": "CSS px of the 1920x1080 viewport (multiply by 2 for capture pixels)",
+  "events": [
+    {
+      "t": 0.8,
+      "type": "click",
+      "label": "Почему так?",
+      "x": 759,
+      "y": 744,
+      "bbox": [
+        700,
+        728,
+        117,
+        32
+      ]
+    }
+  ]
+}

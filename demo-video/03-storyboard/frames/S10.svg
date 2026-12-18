@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="400 0 1387 780" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Кроп 09c-simulator-sokuluk-15-water-now.png: итог S10. Блок «Оценка на 7 дней…» закрыт маской (в этом состоянии y 637–712). Объём/длительность на этом кадре не выделять (правило 4). -->
+  <image href="../../01-product/screenshots/09c-simulator-sokuluk-15-water-now.png" x="0" y="0" width="1920" height="1080"/>
+  <rect x="441" y="637" width="745" height="75" fill="#E5E7EB" opacity="0.97"/>
+  <text x="460" y="680" font-size="16" fill="#555">МАСКА (размытие σ≥16 по bbox блока «Оценка на 7 дней…»)</text>
+  <circle cx="1363" cy="485" r="14" fill="none" stroke="#F59E0B" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <rect x="421" y="313" width="785" height="44" fill="none" stroke="#F59E0B" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <rect x="640" y="290" width="280" height="21" fill="#F59E0B"/>
+  <text x="646" y="306" font-size="15" fill="#111">15 % → Полить сейчас (t 45.0)</text>
+  <rect x="400" y="746" width="1387" height="34" fill="#000" opacity="0.7"/>
+  <text x="410" y="769" font-size="18" fill="#fff">S10 · 43.7–46.0 · 09c · кроп 400,0,1387,780 · ползунок 29→15 (x 1582→1390) · маска «Оценка на 7 дней»</text>
+</svg>

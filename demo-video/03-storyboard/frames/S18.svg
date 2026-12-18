@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="1041 650 640 360" font-family="Segoe UI, Arial, sans-serif">
+  <!-- ЧАСТИЧНЫЙ опорный кадр. 13b сдвинут вверх на 300 px (имитация прокрутки до конца страницы): видны заголовок «Подключение реального датчика» (y≈702), «ESP32 / Arduino / LoRaWAN-шлюз → HTTPS» (y≈724) и начало строки «Отправляйте…».
+       Строка `POST /api/iot/readings` (по ui-text/13b:118) и строка с ключом — ниже края скриншота, пикселей нет; их места отмечены пунктиром (оценка). Уточнить по captures/S18_ref.png. -->
+  <rect x="1041" y="650" width="640" height="360" fill="#F7F7F5"/>
+  <image href="../../01-product/screenshots/13b-sensors-sokuluk-simulator-iot.png" x="0" y="-300" width="1920" height="1080"/>
+  <rect x="1061" y="690" width="420" height="50" fill="none" stroke="#F59E0B" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <rect x="1490" y="700" width="160" height="20" fill="#F59E0B"/>
+  <text x="1495" y="715" font-size="12" fill="#111">ESP32 / LoRaWAN (t 66.2)</text>
+  <rect x="1061" y="812" width="240" height="26" fill="none" stroke="#F59E0B" stroke-width="3" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/>
+  <text x="1310" y="830" font-size="12" fill="#B45309">POST /api/iot/readings (оценка, t 68.0)</text>
+  <rect x="1061" y="840" width="300" height="20" fill="#9CA3AF" opacity="0.8"/>
+  <text x="1366" y="855" font-size="11" fill="#555">маска: строка X-Device-Key (оценка)</text>
+  <rect x="1041" y="986" width="640" height="24" fill="#000" opacity="0.7"/>
+  <text x="1047" y="1002" font-size="11" fill="#fff">S18 · 65.8–72.0 · 13b (сдвиг −300 px, частично) · конечный кроп ≈1041,650,640,360 · источник 2×</text>
+</svg>

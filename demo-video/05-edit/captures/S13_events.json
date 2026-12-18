@@ -1,0 +1,20 @@
+{
+  "id": "S13",
+  "duration_s": 3.8,
+  "coord_space": "CSS px of the 1920x1080 viewport (multiply by 2 for capture pixels)",
+  "events": [
+    {
+      "t": 0.5,
+      "type": "click",
+      "label": "Принять в работу",
+      "x": 1658,
+      "y": 458,
+      "bbox": [
+        1582,
+        442,
+        153,
+        32
+      ]
+    }
+  ]
+}
